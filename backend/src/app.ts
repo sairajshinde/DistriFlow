@@ -69,3 +69,32 @@ export function createApp() {
   return app;
 }
 
+const serverlessApp = express();
+let initPromise: Promise<void> | null = null;
+async function ensureConnected(): Promise<void> {
+  if (!initPromise) {
+    initPromise = (async () => {
+      const { connectDB, sequelize } = await import("./config/db");
+      const { connectRedis } = await import("./config/redis");
+      await import("./models");
+      await connectDB();
+      await sequelize.sync();
+      await connectRedis();
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+serverlessApp.use((req, _res, next) => {
+  ensureConnected()
+    .then(() => next())
+    .catch((err) => {
+      if (req.path === "/api/health" || req.path.startsWith("/api-docs")) return next();
+      return next(err);
+    });
+});
+serverlessApp.use(createApp());
+export default serverlessApp;
+
