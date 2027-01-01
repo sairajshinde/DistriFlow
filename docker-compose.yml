@@ -1,0 +1,64 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: distriflow-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: distriflow_secret
+      MYSQL_DATABASE: distriflow
+    ports:
+      - "3306:3306"
+    volumes:
+      - distriflow_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pdistriflow_secret"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: distriflow-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: distriflow-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CORS_ORIGIN: http://localhost:5173
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: distriflow
+      DB_USER: root
+      DB_PASS: distriflow_secret
+      DB_SSL: "false"
+      REDIS_URL: redis://redis:6379
+      JWT_ACCESS_SECRET: change-me-access-secret-at-least-32-chars
+      JWT_REFRESH_SECRET: change-me-refresh-secret-at-least-32-chars
+      COOKIE_SECURE: "false"
+    ports:
+      - "4000:4000"
+    volumes:
+      - distriflow_uploads:/app/uploads
+
+volumes:
+  distriflow_mysql_data:
+  distriflow_uploads:
+
