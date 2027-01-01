@@ -28,9 +28,7 @@ const NAV_ITEMS: NavItem[] = [
       <!-- Desktop sidebar -->
       <aside class="hidden lg:flex w-64 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 h-screen">
         <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>
-          </div>
+          <img src="/logo.png" alt="DistriFlow logo" class="h-9 w-9 rounded-xl shadow-sm" />
           <div>
             <span class="text-base font-bold tracking-tight text-slate-900 dark:text-white">DistriFlow</span>
             <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Dealer & Distributor Hub</p>
