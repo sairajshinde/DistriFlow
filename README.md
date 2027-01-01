@@ -30,7 +30,7 @@ flowchart LR
 - **Inventory & Spec Documents:** Searchable SKU catalog with category & low-stock filters, reorder thresholds, and product document uploads/downloads/deletes (MIME-allowlisted and size-capped).
 - **Executive Analytics Dashboard:** KPI summary cards, 6-month continuous revenue trend chart, order status donut chart, top-selling SKUs, and low-stock alerts (cached in Redis when configured).
 - **Production Readiness:** Zod validation on env/body/query/params, Helmet security headers, rate limiting, `pino` structured JSON logging, centralized error handling, Swagger UI at `/api-docs`, and active dependency health checks at `/api/health`.
-- **Recruiter-Friendly UX:** Dark/light theme toggle, loading skeletons, toast notifications, and **1-click Demo Login** buttons for all three roles.
+- **Responsive UX:** Dark/light theme toggle, loading skeletons, toast notifications, and quick demo sign-in for all three roles.
 
 ## Demo Credentials
 

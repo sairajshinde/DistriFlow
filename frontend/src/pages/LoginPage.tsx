@@ -133,10 +133,10 @@ export function LoginPage() {
             </p>
           </div>
 
-          {/* 1-Click Demo Login */}
+          {/* Quick Demo Access */}
           <div className="space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              1-Click Demo Login
+              Demo Access
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {DEMO_ACCOUNTS.map(({ role, email: demoEmail, password: demoPassword, hint, icon: Icon, accent }) => (
