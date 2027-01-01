@@ -4,12 +4,14 @@ import { authService } from "../services/auth.service";
 import type { LoginInput, SignupInput } from "../validators/auth.validator";
 
 const REFRESH_COOKIE_NAME = "distriflow_refresh_token";
+const COOKIE_SAMESITE = (process.env.COOKIE_SAMESITE as "lax" | "none" | "strict") || "lax";
+const COOKIE_SECURE_FLAG = COOKIE_SAMESITE === "none" || env.COOKIE_SECURE || env.NODE_ENV === "production";
 
 function setRefreshCookie(res: Response, token: string, expiresAt: Date): void {
   res.cookie(REFRESH_COOKIE_NAME, token, {
     httpOnly: true,
-    secure: env.COOKIE_SECURE || env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: COOKIE_SECURE_FLAG,
+    sameSite: COOKIE_SAMESITE,
     path: "/api/auth",
     expires: expiresAt,
   });
@@ -18,8 +20,8 @@ function setRefreshCookie(res: Response, token: string, expiresAt: Date): void {
 function clearRefreshCookie(res: Response): void {
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
-    secure: env.COOKIE_SECURE || env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: COOKIE_SECURE_FLAG,
+    sameSite: COOKIE_SAMESITE,
     path: "/api/auth",
   });
 }
