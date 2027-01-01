@@ -62,9 +62,9 @@ export const ROLE_STYLES: Record<UserRole, string> = {
 };
 
 export const ORDER_STATUS_HEX: Record<OrderStatus, string> = {
-  pending: '#f59e0b',
-  approved: '#3b82f6',
-  shipped: '#6366f1',
-  delivered: '#10b981',
-  cancelled: '#f43f5e',
+  pending: '#e7b97f',
+  approved: '#a75a38',
+  shipped: '#762c0a',
+  delivered: '#4f1904',
+  cancelled: '#8f3f1d',
 };
