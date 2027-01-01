@@ -8,6 +8,7 @@ coverage/
 .env.*
 !.env.example
 *.log
+*.tsbuildinfo
 backend/uploads/*
 !backend/uploads/.gitkeep
 .DS_Store
