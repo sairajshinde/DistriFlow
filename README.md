@@ -1,13 +1,13 @@
 # DistriFlow — Dealer & Distributor Management Portal
 
-A full-stack B2B distribution management platform built with **React + TypeScript (Vite, Tailwind CSS v4)** and **Node.js + Express + TypeScript (Sequelize, MySQL 8, Redis)**. Supports role-based partner onboarding (`admin`, `distributor`, `dealer`), SKU inventory & document management, ACID-transactional purchase orders with automatic stock locking/restoration, HTTP-only JWT refresh token rotation, and executive analytics.
+A full-stack B2B distribution management platform built with **Angular 22 + TypeScript (Signals, Tailwind CSS v4)** and **Node.js + Express + TypeScript (Sequelize, MySQL 8, Redis)**. Supports role-based partner onboarding (`admin`, `distributor`, `dealer`), SKU inventory & document management, ACID-transactional purchase orders with automatic stock locking/restoration, HTTP-only JWT refresh token rotation, and executive analytics.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     User["Browser (Admin / Distributor / Dealer)"]
-    FE["Frontend (React 19 + TypeScript + Vite)"]
+    FE["Frontend (Angular 22 + TypeScript + Signals)"]
     API["Backend API (Express + TypeScript)"]
     Auth["JWT Access + HTTP-Only Refresh Rotation"]
     DB[("MySQL 8 / TiDB Cloud / Aiven")]
@@ -46,7 +46,7 @@ After running `npm run seed` in `backend/`:
 
 ## Tech Stack
 
-- **Frontend:** React 19, TypeScript (strict), Vite 6, Tailwind CSS v4, React Router v7, Axios (with queued JWT refresh interceptor), Recharts, Lucide React
+- **Frontend:** Angular 22, TypeScript 6 (strict), Signals, Tailwind CSS v4, Angular Router, `HttpClient` (with queued JWT refresh interceptor)
 - **Backend:** Node.js 22, Express 4, TypeScript (strict), Sequelize 6, `mysql2`, `ioredis`, Zod, Pino, Helmet, `express-rate-limit`, Multer, Swagger UI (`swagger-jsdoc`)
 - **Infra & CI:** Docker Compose (MySQL 8 + Redis 7 + API), GitHub Actions (lint + typecheck + build for both apps)
 
@@ -66,7 +66,7 @@ After running `npm run seed` in `backend/`:
 │       ├── validators/       # Zod request schemas
 │       ├── utils/            # AppError, asyncHandler, JWT helpers, pagination
 │       └── scripts/seed.ts   # Idempotent demo data seeder
-├── frontend/                 # React 19 + TypeScript + Vite SPA
+├── frontend/                 # Angular 22 + TypeScript SPA
 ├── docker-compose.yml        # Local MySQL 8 + Redis 7 + backend
 └── .github/workflows/ci.yml  # CI pipeline
 ```
@@ -148,4 +148,4 @@ cd ../frontend && npm run lint && npm run typecheck && npm run build
 | `CORS_ORIGIN` | Comma-separated allowed frontend origins | `https://distriflow.vercel.app` |
 | `COOKIE_SECURE` | Send refresh cookie over HTTPS only | `true` in production |
 | `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` | Strong 32+ char secrets | Generated per environment |
-| `VITE_API_URL` | Frontend API base URL | `https://api.distriflow.onrender.com/api` |
+| `NG_APP_API_URL` (or `VITE_API_URL`) | Frontend API base URL | `https://api.distriflow.onrender.com/api` |
